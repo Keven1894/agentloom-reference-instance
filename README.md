@@ -10,7 +10,7 @@ It is built from the three current releases:
 | Release | What it gives this instance |
 |---|---|
 | [co-agenticOS 1.2.0](https://github.com/Keven1894/co-agenticOS/releases/tag/v1.2.0) ([DOI](https://doi.org/10.5281/zenodo.24815414)) | The governance: two domain packs, `general` and `scientific-visualization`, with their rules and skills |
-| [AgentLoom 3.5.3](https://github.com/Keven1894/AgentLoom/releases/tag/v3.5.3) ([DOI](https://doi.org/10.5281/zenodo.24847422)) | The framework: knowledge graphs, validators, the skill contract, editor rule files, the workbench (`agentloom ui`), skill sharing |
+| [AgentLoom 3.6.0](https://github.com/Keven1894/AgentLoom/releases/tag/v3.6.0) ([DOI](https://doi.org/10.5281/zenodo.24848494)) | The framework: knowledge graphs, validators, the skill contract, editor rule files, the workbench (`agentloom ui`), skill sharing |
 | [agentloom-runtime 0.7.1](https://github.com/Keven1894/agentloom-runtime/releases/tag/v0.7.1) ([DOI](https://doi.org/10.5281/zenodo.24846592)) | The runtime: working-session memory in a local SQLite file, no server needed |
 
 **You need** Python 3.11 or newer and git. Nothing else: no database, no account, no API key.
@@ -76,8 +76,10 @@ git-ignored, so each clone has its own.
 ```
 
 Expected: every line `[ok  ]`, including `PASS — all 8 Tier-A validator(s) succeeded.` and
-`Checked 11 skill file(s) … 0 violation(s).` One `[warn] packs … not checked` line is normal: it
-only matters when you upgrade the packs, which needs a co-agenticOS checkout.
+`Checked 11 skill file(s) … 0 violation(s).` The `packs` line says the two packs were `checked against
+co-agenticOS v1.2.0`. The first time, `doctor` downloads that release from GitHub (about 300 KB), checks it
+against a hash and keeps a copy in a cache, so this step needs internet once. With no internet it prints
+`[warn] packs … not checked`, which is harmless here.
 
 **5. The agent's first session**
 

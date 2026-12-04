@@ -102,9 +102,15 @@ def main() -> int:
         done = run_block(code, args.shell, work)
         seconds = time.monotonic() - t0
         first = code.splitlines()[0]
-        rows.append((f"step {i}", first, seconds, done.returncode == 0))
+        # `doctor` must report the packs as checked: it fetches the co-agenticOS release itself.
+        packs_checked = "agentloom doctor" not in code or "checked against co-agenticOS" in done.stdout
+        rows.append((f"step {i}", first, seconds, done.returncode == 0 and packs_checked))
         print(f"--- step {i} ({seconds:.1f} s, exit {done.returncode}): {first}")
         print(done.stdout[-3000:])
+        if done.returncode == 0 and not packs_checked:
+            print("doctor did not report the packs as checked against co-agenticOS", file=sys.stderr)
+            ok = False
+            break
         if done.returncode != 0:
             print(done.stderr[-3000:], file=sys.stderr)
             ok = False
