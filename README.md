@@ -10,8 +10,8 @@ It is built from the three current releases:
 | Release | What it gives this instance |
 |---|---|
 | [co-agenticOS 1.2.0](https://github.com/Keven1894/co-agenticOS/releases/tag/v1.2.0) ([DOI](https://doi.org/10.5281/zenodo.24815414)) | The governance: two domain packs, `general` and `scientific-visualization`, with their rules and skills |
-| [AgentLoom 3.5.2](https://github.com/Keven1894/AgentLoom/releases/tag/v3.5.2) ([DOI](https://doi.org/10.5281/zenodo.24843716)) | The framework: knowledge graphs, validators, the skill contract, editor rule files, the workbench (`agentloom ui`), skill sharing |
-| [agentloom-runtime 0.6.2](https://github.com/Keven1894/agentloom-runtime/releases/tag/v0.6.2) ([DOI](https://doi.org/10.5281/zenodo.24842195)) | The runtime: working-session memory in a local SQLite file, no server needed |
+| [AgentLoom 3.5.3](https://github.com/Keven1894/AgentLoom/releases/tag/v3.5.3) ([DOI](https://doi.org/10.5281/zenodo.24847422)) | The framework: knowledge graphs, validators, the skill contract, editor rule files, the workbench (`agentloom ui`), skill sharing |
+| [agentloom-runtime 0.7.1](https://github.com/Keven1894/agentloom-runtime/releases/tag/v0.7.1) ([DOI](https://doi.org/10.5281/zenodo.24846592)) | The runtime: working-session memory in a local SQLite file, no server needed |
 
 **You need** Python 3.11 or newer and git. Nothing else: no database, no account, no API key.
 
@@ -187,9 +187,10 @@ How sharing works, from both sides: the [skill-sharing guide](https://github.com
 
 - **It was made by the framework, not by hand**:
   `agentloom init --name "Reference Agent" --domain scientific-visualization --pack general --pack scientific-visualization`,
-  with AgentLoom 3.5.0 and co-agenticOS 1.2.0; it now pins AgentLoom 3.5.2. 3.5.1 installs skills from instances that name skills differently, a bug this
+  with AgentLoom 3.5.0 and co-agenticOS 1.2.0; it now pins AgentLoom 3.5.3. 3.5.1 installs skills from instances that name skills differently, a bug this
   instance's first shared skill found. 3.5.2 keeps the workbench working with today's dependencies and brings
-  runtime 0.6.2, which explains an uninitialized store instead of failing with a traceback.
+  runtime 0.6.2, which explains an uninitialized store instead of failing with a traceback. 3.5.3 brings
+  runtime 0.7.1.
 - **CI runs this README.** On every push and once a week, the workflow in `.github/workflows/`
   runs the marked blocks of steps 2–5 verbatim on Ubuntu, macOS and Windows, checks that the
   workbench (step 6) serves the checkpoint, then runs the tour's blocks. It records how long each step took in the run's
