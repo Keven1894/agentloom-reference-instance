@@ -31,9 +31,9 @@ REPO = Path(__file__).resolve().parents[1]
 NEXT = "Read AGENTS.md, then add the first skill of my own"
 
 
-def blocks(readme: str, shell: str) -> list[str]:
-    pattern = re.compile(r"<!-- quickstart:(\w+) -->\s*\n```\w*\n(.*?)\n```", re.S)
-    return [code for kind, code in pattern.findall(readme) if kind == shell]
+def blocks(readme: str, shell: str, section: str = "quickstart") -> list[str]:
+    pattern = re.compile(r"<!-- (\w+):(\w+) -->\s*\n```\w*\n(.*?)\n```", re.S)
+    return [code for sec, kind, code in pattern.findall(readme) if sec == section and kind == shell]
 
 
 def run_block(code: str, shell: str, cwd: Path) -> subprocess.CompletedProcess:
@@ -117,6 +117,16 @@ def main() -> int:
         except Exception as exc:  # noqa: BLE001 - report and fail
             rows.append(("step 6", f"agentloom ui: {exc}", time.monotonic() - t0, False))
             ok = False
+    readme = (REPO / "README.md").read_text(encoding="utf-8")
+    for n, code in enumerate(blocks(readme, args.shell, "tour") if ok else [], 1):
+        t0 = time.monotonic()
+        done = run_block(code, args.shell, work)
+        rows.append((f"tour {n}", code.splitlines()[0], time.monotonic() - t0, done.returncode == 0))
+        print(f"--- tour {n} (exit {done.returncode})\n{done.stdout[-3000:]}")
+        if done.returncode != 0:
+            print(done.stderr[-3000:], file=sys.stderr)
+            ok = False
+            break
     total = time.monotonic() - started
     lines = [f"### Quick start ({args.shell}, {sys.platform}): {'passed' if ok else 'FAILED'} in {total:.0f} s", "",
              "| Step | First command | Seconds | Result |", "|---|---|---:|---|"]

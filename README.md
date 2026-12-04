@@ -70,7 +70,7 @@ git-ignored, so each clone has its own.
 ```
 
 Expected: every line `[ok  ]`, including `PASS — all 8 Tier-A validator(s) succeeded.` and
-`Checked 10 skill file(s) … 0 violation(s).` One `[warn] packs … not checked` line is normal: it
+`Checked 11 skill file(s) … 0 violation(s).` One `[warn] packs … not checked` line is normal: it
 only matters when you upgrade the packs, which needs a co-agenticOS checkout.
 
 **5. The agent's first session**
@@ -104,7 +104,7 @@ This is what an agent does at the start and end of every session. **That is the 
 
 A read-only page opens at http://127.0.0.1:8760:
 - the knowledge graph, as a graph and as a table;
-- the 10 skills;
+- the 11 skills;
 - the governance documents;
 - the session you just checkpointed, under **Sessions**.
 
@@ -114,6 +114,43 @@ It listens on this machine only. Stop it with Ctrl+C.
 > prefix: `source .venv/bin/activate` (macOS/Linux) or `.venv\Scripts\Activate.ps1` (Windows; if
 > PowerShell refuses, first run `Set-ExecutionPolicy -Scope Process Bypass`).
 
+**Using Cursor?** [First run with Cursor](docs/first-run-with-cursor.md) walks through the same
+path, then lets the agent in Cursor resume from your checkpoint, add a skill, and resume again
+after a restart, with a timing sheet.
+
+---
+
+## Tour: a skill shared by another agent
+
+This instance holds a skill it did not write: `notebook-handoff`, shared by another AgentLoom
+instance (the reference deployment) as a recorded package.
+
+- **A named person accepted the install.** See `skill_packages` in `.agentloom/instance.json`.
+- **A different agent answered its quiz** through this instance's own knowledge graph. Its
+  answers and the graded receipt are in `.agentloom/receipts/`.
+- **The receipt went back** to the sharing instance's ledger. That made the share complete.
+
+Try the receiving side yourself. The package as it was sent is in `examples/packages/`.
+
+<!-- tour:posix -->
+```bash
+.venv/bin/agentloom-skills quiz questions skill:builder:notebook-handoff
+.venv/bin/agentloom-skills uninstall skill:builder:notebook-handoff
+.venv/bin/agentloom-skills install examples/packages/notebook-handoff --accepted-by "Your Name"
+```
+
+<!-- tour:windows -->
+```powershell
+.venv\Scripts\agentloom-skills quiz questions skill:builder:notebook-handoff
+.venv\Scripts\agentloom-skills uninstall skill:builder:notebook-handoff
+.venv\Scripts\agentloom-skills install examples/packages/notebook-handoff --accepted-by "Your Name"
+```
+
+Then let your agent answer the five questions from the installed skill and write them numbered in a
+file (`1. …`). Grade them with
+`agentloom-skills receipt skill:builder:notebook-handoff --answers answers.md --answered-by "my-agent"`.
+How sharing works, from both sides: the [skill-sharing guide](https://github.com/Keven1894/AgentLoom/blob/main/docs/guides/skill-sharing.md).
+
 ---
 
 ## What is in it
@@ -122,11 +159,14 @@ It listens on this machine only. Stop it with Ctrl+C.
 |---|---|
 | `AGENTS.md`, `CLAUDE.md`, `.cursor/rules/` | What your coding agent reads first: resume the session, follow the bootstrap, checkpoint before stopping. Generated from `agents/AGENT_BOOTSTRAP.md` |
 | `agents/knowledge-graphs/` | The governed knowledge graphs (skills, knowledge, behaviors; builder and domain) |
-| `agents/skills/builder/` | AgentLoom's general skill set: code quality, git workflow, model benchmarking, sharing a skill |
+| `agents/skills/builder/` | AgentLoom's general skill set (code quality, git workflow, model benchmarking, sharing a skill), and `notebook-handoff`, shared by another instance |
 | `agents/skills/domain/` | The packs' skills: figure provenance records, publication maps, results talks, notifying a person and their agent, citing sources between agents, stakeholder updates |
 | `docs/governance/` | The packs' governance: where a named person approves, supervision levels, exact and statistical checks |
 | `.agentloom/instance.json` | The instance manifest: versions, packs, hosts, which files the framework manages |
 | `.env.example` | Settings to copy to `.env`: the agent id and where session memory lives |
+| `.agentloom/packages/`, `.agentloom/receipts/` | The installed shared package, the receiving agent's quiz answers, and the graded receipt |
+| `examples/packages/` | The shared package as it was sent, for the tour |
+| `docs/first-run-with-cursor.md` | The first-run tutorial with a timing sheet |
 
 ## Next steps
 
@@ -149,8 +189,8 @@ It listens on this machine only. Stop it with Ctrl+C.
   `agentloom init --name "Reference Agent" --domain scientific-visualization --pack general --pack scientific-visualization`,
   with AgentLoom 3.5.0 and co-agenticOS 1.2.0.
 - **CI runs this README.** On every push and once a week, the workflow in `.github/workflows/`
-  runs the marked blocks of steps 2–5 verbatim on Ubuntu, macOS and Windows, then checks that
-  the workbench (step 6) serves the checkpoint. It records how long each step took in the run's
+  runs the marked blocks of steps 2–5 verbatim on Ubuntu, macOS and Windows, checks that the
+  workbench (step 6) serves the checkpoint, then runs the tour's blocks. It records how long each step took in the run's
   summary. A README edit that breaks the path fails CI.
 - **The 15 minutes is also measured with people**: someone who has never used AgentLoom follows
   this README on their own machine, timed. Results are recorded with the framework's evaluations.

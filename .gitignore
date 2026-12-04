@@ -1,2 +1,4 @@
 .env
 *.agentloom-new
+__pycache__/
+*.pyc

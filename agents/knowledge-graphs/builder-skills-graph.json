@@ -56,6 +56,17 @@
       "status": "development",
       "parent": "skill:builder:root",
       "links": {}
+    },
+    {
+      "id": "skill:builder:notebook-handoff",
+      "type": "skill",
+      "name": "Notebook Handoff — Script → Human-Editable Notebook",
+      "description": "Convert a generative script (map/figure/slides/report builder) into a human-editable Jupyter notebook with a CONFIG cell, and support the human's edit loop. Use for \"搞一个notebook我自己改字体/layout\", \"哪行代码我自己改\", turning a script into an editable notebook, or answering which CONFIG variable controls a visual element.",
+      "category": "development",
+      "path": "agents/skills/builder/notebook-handoff.md",
+      "status": "production",
+      "parent": "skill:builder:root",
+      "links": {}
     }
   ],
   "metadata": {

@@ -1,0 +1,48 @@
+{
+  "format": "agentloom-skill-receipt/1",
+  "event": "installed",
+  "id": "skill:development:notebook-handoff",
+  "name": "notebook-handoff",
+  "version": "1.1.0",
+  "package_sha256": "96560ce9e3e98176a8f97ef066c6eb1c6d1902721c1f7a838453a787529bdf97",
+  "source": "envita-builder",
+  "recipient": "reference-agent",
+  "accepted_by": "Boyuan (Keven) Guan",
+  "installed": "2026-12-04T06:49:41+00:00",
+  "answered_by": "a fresh general-purpose agent in this instance (found the skill through builder-skills-graph.json)",
+  "graded": "2026-12-04T06:50:38+00:00",
+  "attempt": 1,
+  "results": [
+    {
+      "question": "Which cell of the notebook is described as the whole point of the notebook?",
+      "passed": true,
+      "facts_found": 1,
+      "facts_required": 1
+    },
+    {
+      "question": "What should the human do when a NameError appears on a configuration variable after a kernel restart?",
+      "passed": true,
+      "facts_found": 1,
+      "facts_required": 1
+    },
+    {
+      "question": "Which command-line tool is used to test, before delivery, that the notebook reproduces the artifact from a fresh kernel?",
+      "passed": true,
+      "facts_found": 1,
+      "facts_required": 1
+    },
+    {
+      "question": "In the skill's example of stating a safe adjustment range, by how much at a time does it tell the human to change the value?",
+      "passed": true,
+      "facts_found": 2,
+      "facts_required": 2
+    },
+    {
+      "question": "In the example of a constraint trap, above roughly what size does paragraph text clip at a box edge?",
+      "passed": true,
+      "facts_found": 1,
+      "facts_required": 1
+    }
+  ],
+  "passed": true
+}

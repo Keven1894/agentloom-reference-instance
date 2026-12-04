@@ -154,5 +154,19 @@
       "source": "co-agenticOS",
       "version": "v1.2.0"
     }
+  ],
+  "skill_packages": [
+    {
+      "id": "skill:development:notebook-handoff",
+      "version": "1.1.0",
+      "source": "envita-builder",
+      "installed": "2026-12-04T06:49:41+00:00",
+      "accepted_by": "Boyuan (Keven) Guan",
+      "path": "agents/skills/builder/notebook-handoff.md",
+      "sha256": "5fe056bc0b3a9e60ec7691f07dc2113170a388be0f5dea1a9a4d9e4dc6b51855",
+      "quiz": "passed",
+      "local_id": "skill:builder:notebook-handoff",
+      "receipt": ".agentloom/receipts/notebook-handoff-1.1.0.json"
+    }
   ]
 }
