@@ -187,16 +187,15 @@ How sharing works, from both sides: the [skill-sharing guide](https://github.com
 
 - **It was made by the framework, not by hand**:
   `agentloom init --name "Reference Agent" --domain scientific-visualization --pack general --pack scientific-visualization`,
-  with AgentLoom 3.5.0 and co-agenticOS 1.2.0; it now pins AgentLoom 3.5.3. 3.5.1 installs skills from instances that name skills differently, a bug this
-  instance's first shared skill found. 3.5.2 keeps the workbench working with today's dependencies and brings
-  runtime 0.6.2, which explains an uninitialized store instead of failing with a traceback. 3.5.3 brings
-  runtime 0.7.1.
+  with co-agenticOS 1.2.0. The AgentLoom and runtime versions it runs are pinned in `requirements.txt` and
+  recorded in `.agentloom/instance.json`; `agentloom upgrade` moves them.
 - **CI runs this README.** On every push and once a week, the workflow in `.github/workflows/`
   runs the marked blocks of steps 2–5 verbatim on Ubuntu, macOS and Windows, checks that the
   workbench (step 6) serves the checkpoint, then runs the tour's blocks. It records how long each step took in the run's
   summary. A README edit that breaks the path fails CI.
-- **The 15 minutes is also measured with people**: someone who has never used AgentLoom follows
-  this README on their own machine, timed. Results are recorded with the framework's evaluations.
+- **The 15 minutes is meant to be measured with a person, not only by CI**: someone who has never
+  used AgentLoom follows [the first-run tutorial](docs/first-run-with-cursor.md) on their own machine
+  with a timing sheet. That has not been done yet; the result will be added here when it has.
 
 ## License
 
