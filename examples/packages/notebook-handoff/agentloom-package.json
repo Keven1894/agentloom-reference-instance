@@ -1,0 +1,78 @@
+{
+  "format": "agentloom-skill-package/1",
+  "id": "skill:development:notebook-handoff",
+  "name": "notebook-handoff",
+  "version": "1.1.0",
+  "source": {
+    "instance": "envita-builder",
+    "agentloom": "3.5.0"
+  },
+  "exported": "2026-12-04T06:45:08+00:00",
+  "files": {
+    "SKILL.md": "96560ce9e3e98176a8f97ef066c6eb1c6d1902721c1f7a838453a787529bdf97"
+  },
+  "invariants": {
+    "self_contained": "pass",
+    "no_behaviors": "pass",
+    "no_credentials": "pass",
+    "quiz": "pass",
+    "dropped_metadata": [
+      "cursor_activation",
+      "governed_by"
+    ]
+  },
+  "quiz": {
+    "checked_by": "a fresh general-purpose subagent that saw only the questions and the skill text, not the facts (2026-12-04); it asked for question 4 to be rewritten, which was done",
+    "questions": [
+      {
+        "question": "Which cell of the notebook is described as the whole point of the notebook?",
+        "facts": [
+          {
+            "tokens": 1,
+            "sha256": "b79606fb3afea5bd1609ed40b622142f1c98125abcfe89a76a661b0e8e343910"
+          }
+        ]
+      },
+      {
+        "question": "What should the human do when a NameError appears on a configuration variable after a kernel restart?",
+        "facts": [
+          {
+            "tokens": 2,
+            "sha256": "b1eb18946cd434f55293bf3f627a76f8182287b72104880351616719cdec7b86"
+          }
+        ]
+      },
+      {
+        "question": "Which command-line tool is used to test, before delivery, that the notebook reproduces the artifact from a fresh kernel?",
+        "facts": [
+          {
+            "tokens": 1,
+            "sha256": "d3e7ab21472587eb5ec6e05d0463e93a0b01f604b20c3def0e395b82a268fde5"
+          }
+        ]
+      },
+      {
+        "question": "In the skill's example of stating a safe adjustment range, by how much at a time does it tell the human to change the value?",
+        "facts": [
+          {
+            "tokens": 1,
+            "sha256": "44896b09365746b5f7167ee4d64988a38f7f4628803cbf86224e74eeb7c69e9d"
+          },
+          {
+            "tokens": 1,
+            "sha256": "221764976efe04132774d96b0253cc31434c5261737469324f222621baf34b20"
+          }
+        ]
+      },
+      {
+        "question": "In the example of a constraint trap, above roughly what size does paragraph text clip at a box edge?",
+        "facts": [
+          {
+            "tokens": 2,
+            "sha256": "757d4aa13f3f63d05207c1bac16d9374ed8419fb6e922371c2402e7218b8589d"
+          }
+        ]
+      }
+    ]
+  }
+}
