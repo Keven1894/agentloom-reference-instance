@@ -1,0 +1,27 @@
+{
+  "graphType": "knowledge",
+  "role": "role-builder",
+  "project": "reference-agent",
+  "version": "0.1.0",
+  "generatedAt": "2026-12-04",
+  "description": "reference-agent: builder knowledge (grows through propose -> review -> accept).",
+  "nodes": [
+    {
+      "id": "knowledge:builder:root",
+      "type": "root",
+      "data": {
+        "title": "Builder Knowledge Root",
+        "description": "Root of the builder knowledge tree.",
+        "category": "builder-meta"
+      },
+      "relationships": {
+        "parent": null,
+        "children": []
+      }
+    }
+  ],
+  "metadata": {
+    "last_updated": "2026-12-04",
+    "total_nodes": 1
+  }
+}

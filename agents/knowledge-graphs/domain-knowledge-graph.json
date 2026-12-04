@@ -1,0 +1,27 @@
+{
+  "graphType": "knowledge",
+  "role": "role-domain",
+  "project": "reference-agent",
+  "version": "0.1.0",
+  "generatedAt": "2026-12-04",
+  "description": "reference-agent: domain knowledge (grows through propose -> review -> accept).",
+  "nodes": [
+    {
+      "id": "knowledge:domain:root",
+      "type": "root",
+      "data": {
+        "title": "Domain Knowledge Root",
+        "description": "Root of the domain knowledge tree.",
+        "category": "domain-meta"
+      },
+      "relationships": {
+        "parent": null,
+        "children": []
+      }
+    }
+  ],
+  "metadata": {
+    "last_updated": "2026-12-04",
+    "total_nodes": 1
+  }
+}

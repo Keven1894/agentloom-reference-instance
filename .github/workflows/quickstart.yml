@@ -1,0 +1,31 @@
+name: Quick start (README, verbatim)
+
+on:
+  push:
+  pull_request:
+  schedule:
+    - cron: "17 6 * * 1"   # weekly: the releases it installs could change underneath
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  quickstart:
+    name: ${{ matrix.os }} / Python ${{ matrix.python }}
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
+        python: ["3.11", "3.13"]
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: ${{ matrix.python }}
+      - name: Run the README's quick start (steps 2-6)
+        shell: bash
+        run: |
+          if [ "$RUNNER_OS" = "Windows" ]; then shell=windows; else shell=posix; fi
+          python scripts/quickstart_check.py --shell "$shell"

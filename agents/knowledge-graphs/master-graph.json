@@ -1,0 +1,62 @@
+{
+  "graphType": "master",
+  "project": "reference-agent",
+  "version": "0.1.0",
+  "generatedAt": "2026-12-04",
+  "description": "Master registry for Reference Agent: two roles (builder + domain), each with skills, knowledge and behaviors graphs.",
+  "rootNodeId": "agentloom:reference-agent:root",
+  "rootNodeLabel": "Reference Agent",
+  "roles": [
+    {
+      "id": "role-builder",
+      "name": "Builder",
+      "description": "How this agent is built and governed.",
+      "graphs": [
+        {
+          "id": "builder-knowledge",
+          "path": "agents/knowledge-graphs/builder-knowledge-graph.json",
+          "rootNodeId": "knowledge:builder:root",
+          "description": "builder knowledge"
+        },
+        {
+          "id": "builder-skills",
+          "path": "agents/knowledge-graphs/builder-skills-graph.json",
+          "rootNodeId": "skill:builder:root",
+          "description": "builder skills"
+        },
+        {
+          "id": "builder-behaviors",
+          "path": "agents/knowledge-graphs/builder-behaviors-graph.json",
+          "rootNodeId": "behavior:builder:root",
+          "description": "builder behaviors"
+        }
+      ]
+    },
+    {
+      "id": "role-domain",
+      "name": "Domain",
+      "description": "What this agent knows and does in its field.",
+      "graphs": [
+        {
+          "id": "domain-knowledge",
+          "path": "agents/knowledge-graphs/domain-knowledge-graph.json",
+          "rootNodeId": "knowledge:domain:root",
+          "description": "domain knowledge"
+        },
+        {
+          "id": "domain-skills",
+          "path": "agents/knowledge-graphs/domain-skills-graph.json",
+          "rootNodeId": "skill:domain:root",
+          "description": "domain skills"
+        },
+        {
+          "id": "domain-behaviors",
+          "path": "agents/knowledge-graphs/domain-behaviors-graph.json",
+          "rootNodeId": "behavior:domain:root",
+          "description": "domain behaviors"
+        }
+      ]
+    }
+  ],
+  "cross_role_connections": []
+}

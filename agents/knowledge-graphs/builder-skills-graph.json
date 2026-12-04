@@ -1,0 +1,65 @@
+{
+  "graphType": "skills",
+  "role": "role-builder",
+  "project": "reference-agent",
+  "version": "0.1.0",
+  "generatedAt": "2026-12-04",
+  "description": "reference-agent: builder skills (grows through propose -> review -> accept).",
+  "skills": [
+    {
+      "id": "skill:builder:root",
+      "type": "root",
+      "name": "Builder Skills Root",
+      "category": "builder-meta",
+      "description": "Root of the builder skills tree."
+    },
+    {
+      "id": "skill:builder:benchmark-llm-providers",
+      "type": "skill",
+      "name": "Benchmark Language-Model Providers",
+      "description": "Choose a model for a batch language-model pipeline by benchmarking candidate providers on a small, ground-truth-audited pilot set - quality gates first, then cost. Use before scaling any batch pipeline (classification, extraction, metadata enrichment), and when a new model generation ships.",
+      "category": "evaluation",
+      "path": "agents/skills/builder/skill-benchmark-llm-providers.md",
+      "status": "production",
+      "parent": "skill:builder:root",
+      "links": {}
+    },
+    {
+      "id": "skill:builder:code-quality-check",
+      "type": "skill",
+      "name": "Code Quality Check",
+      "description": "Check code before it is committed - lint, format, type-check, a basic security scan and the test suite - and explain every finding in plain words. Use before every commit that changes code, and when CI reports a lint, type or test failure.",
+      "category": "software-engineering",
+      "path": "agents/skills/builder/skill-code-quality-check.md",
+      "status": "development",
+      "parent": "skill:builder:root",
+      "links": {}
+    },
+    {
+      "id": "skill:builder:git-workflow",
+      "type": "skill",
+      "name": "Git Workflow",
+      "description": "Run everyday Git work safely - branch, commit with clear messages, keep the branch current, open a pull request - following the team's conventions and never rewriting shared history. Use for any change that will be committed, and whenever a person asks to save, share or publish work in a repository.",
+      "category": "software-engineering",
+      "path": "agents/skills/builder/skill-git-workflow.md",
+      "status": "development",
+      "parent": "skill:builder:root",
+      "links": {}
+    },
+    {
+      "id": "skill:builder:share-skill",
+      "type": "skill",
+      "name": "Share a Skill",
+      "description": "Share one skill with another agent as a recorded package, or install one shared with you - export with a checked quiz, install only with a named person's acceptance, answer the quiz through your own retrieval, send the receipt back, record it in the ledger. Use whenever a skill should move between instances, and whenever someone hands you a skill package.",
+      "category": "knowledge-propagation",
+      "path": "agents/skills/builder/skill-share-skill.md",
+      "status": "development",
+      "parent": "skill:builder:root",
+      "links": {}
+    }
+  ],
+  "metadata": {
+    "last_updated": "2026-12-04",
+    "total_nodes": 1
+  }
+}
