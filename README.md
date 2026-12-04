@@ -40,6 +40,12 @@ python -m venv .venv
 .venv\Scripts\python -m pip install -r requirements.txt
 ```
 
+> **Install exactly this way. Do not run `pip install agentloom`**: that name on PyPI is an unrelated
+> project, and it would install the wrong software. `requirements.txt` points at the AgentLoom release archive.
+> Keep this instance in its own virtual environment, and keep `AGENTLOOM_*` and `DATABASE_URL` out of your
+> system environment (they would override this instance's `.env`). More in
+> [AgentLoom's guide to several instances on one machine](https://github.com/Keven1894/AgentLoom/blob/main/docs/guides/START_HERE.md#6-running-more-than-one-instance-on-a-machine).
+
 **3. Create the agent's memory store**: a local SQLite file, `.agentloom/local.db`
 
 <!-- quickstart:posix -->
