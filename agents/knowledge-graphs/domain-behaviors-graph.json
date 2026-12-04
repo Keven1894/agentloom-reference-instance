@@ -1,0 +1,21 @@
+{
+  "graphType": "behaviors",
+  "role": "role-domain",
+  "project": "reference-agent",
+  "version": "0.1.0",
+  "generatedAt": "2026-12-04",
+  "description": "reference-agent: domain behaviors (grows through propose -> review -> accept).",
+  "behaviors": [
+    {
+      "id": "behavior:domain:root",
+      "type": "root",
+      "name": "Domain Behaviors Root",
+      "category": "domain-meta",
+      "description": "Root of the domain behaviors tree."
+    }
+  ],
+  "metadata": {
+    "last_updated": "2026-12-04",
+    "total_nodes": 1
+  }
+}

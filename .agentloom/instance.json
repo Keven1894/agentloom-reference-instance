@@ -1,0 +1,158 @@
+{
+  "schema_version": 1,
+  "instance": {
+    "id": "reference-agent",
+    "name": "Reference Agent",
+    "lifecycle": "active",
+    "domain": "scientific-visualization"
+  },
+  "framework": {
+    "agentloom": "3.5.0",
+    "agentloom_runtime": "0.6.0"
+  },
+  "template": {
+    "name": "agentloom-instance",
+    "version": "1",
+    "provisioned_from": "agentloom init"
+  },
+  "hosts": [
+    "agents-md",
+    "claude-code",
+    "cursor"
+  ],
+  "kg": {
+    "dir": "agents/knowledge-graphs"
+  },
+  "skills": {
+    "dir": "agents/skills",
+    "folder_is": "role"
+  },
+  "managed_files": {
+    "agents/AGENT_BOOTSTRAP.md": {
+      "owner": "framework",
+      "generator": "agentloom:bootstrap",
+      "sha256": "182869eae8ce60c54966ca7418d5cbb3de84ec05b56f7c97ba84ccf66b01a82c",
+      "version": "3.5.0"
+    },
+    ".env.example": {
+      "owner": "framework",
+      "generator": "agentloom:env-example",
+      "sha256": "0ef09ae8b6d281d3b32c994d5d15021f262ab6f7654a7f593230ce330e715d7b",
+      "version": "3.5.0"
+    },
+    "agents/skills/builder/skill-code-quality-check.md": {
+      "owner": "framework",
+      "generator": "agentloom:skill/skill-code-quality-check.md",
+      "sha256": "c49027db4a00f2acff80c3574203c3f96a62abaa5fa00888f8d3f117bec7bb70",
+      "version": "3.5.0"
+    },
+    "agents/skills/builder/skill-git-workflow.md": {
+      "owner": "framework",
+      "generator": "agentloom:skill/skill-git-workflow.md",
+      "sha256": "5b2230a006424a4c217eb9c21a4b972709df98f52eba378ac1c54bee17a881ef",
+      "version": "3.5.0"
+    },
+    "agents/skills/builder/skill-benchmark-llm-providers.md": {
+      "owner": "framework",
+      "generator": "agentloom:skill/skill-benchmark-llm-providers.md",
+      "sha256": "bb451ac6b32df864de567a705527a1cc504a022c7037a377efc31f6e1f3c314e",
+      "version": "3.5.0"
+    },
+    "agents/skills/builder/skill-share-skill.md": {
+      "owner": "framework",
+      "generator": "agentloom:skill/skill-share-skill.md",
+      "sha256": "7ce11fc4a5275e3f30d1bef8a40dbd977666bdaeb9bb679b2f87b493c4f41e92",
+      "version": "3.5.0"
+    },
+    "docs/governance/general/README.md": {
+      "owner": "framework",
+      "generator": "pack:general",
+      "sha256": "a77ca1963c51c6b9648402fffe98dd7ad10700fb5f03c2431bd03396408c2a53",
+      "version": "3.5.0"
+    },
+    "docs/governance/general/governance.md": {
+      "owner": "framework",
+      "generator": "pack:general",
+      "sha256": "a74d7a2c6b7a5f067e0b22eeb5c3153992388f4e6a83e600c5ffe3f51b1d27ff",
+      "version": "3.5.0"
+    },
+    "agents/skills/domain/cite-source-between-agents.md": {
+      "owner": "framework",
+      "generator": "pack:general",
+      "sha256": "4715806ecad615b9f60eb4187a700f322dfeda38503a2ee2dfa62c09515fbdef",
+      "version": "3.5.0"
+    },
+    "agents/skills/domain/notify-person-and-agent.md": {
+      "owner": "framework",
+      "generator": "pack:general",
+      "sha256": "6258141e33bd85b00f270dd093157d455e2ef5e6f77ba79c3a1d8451783b6a44",
+      "version": "3.5.0"
+    },
+    "agents/skills/domain/stakeholder-update.md": {
+      "owner": "framework",
+      "generator": "pack:general",
+      "sha256": "678fb9d4ed97dfa6aa170d35764b7aef5fd6cd821264cb2f146b73491874e16a",
+      "version": "3.5.0"
+    },
+    "docs/governance/scientific-visualization/README.md": {
+      "owner": "framework",
+      "generator": "pack:scientific-visualization",
+      "sha256": "a8e10ca0797e7ce8adf65a4aa1a15d0ea9ba9f8da2f3b80c75ab3fd57a77b50a",
+      "version": "3.5.0"
+    },
+    "docs/governance/scientific-visualization/governance.md": {
+      "owner": "framework",
+      "generator": "pack:scientific-visualization",
+      "sha256": "c682d1401af4633ac7b85c844316f5c139cc3d8ed690591e11c47c0d51802ee0",
+      "version": "3.5.0"
+    },
+    "agents/skills/domain/figure-provenance-record.md": {
+      "owner": "framework",
+      "generator": "pack:scientific-visualization",
+      "sha256": "c7c7ef34f6db6c9f9b7a291856de519f2bea1a7ba80ad143be3d537bb8925a95",
+      "version": "3.5.0"
+    },
+    "agents/skills/domain/publication-map-composition.md": {
+      "owner": "framework",
+      "generator": "pack:scientific-visualization",
+      "sha256": "1aaee1d83f985aefc2f911dcf2677f370890d1ca8ea7d19fa0d148f0a05fccda",
+      "version": "3.5.0"
+    },
+    "agents/skills/domain/results-presentation-prep.md": {
+      "owner": "framework",
+      "generator": "pack:scientific-visualization",
+      "sha256": "edb720f5f50995b8c68c1a5422a9d3deac7fb4937d27fb7c9943cba9a39cbf31",
+      "version": "3.5.0"
+    },
+    "AGENTS.md": {
+      "owner": "framework",
+      "generator": "agentloom-hostrules",
+      "sha256": "2d3f2b40287317c2d1bd6d0ce22d4755233dcee020e403a23fc1e617b17d2579",
+      "version": "3.5.0"
+    },
+    "CLAUDE.md": {
+      "owner": "framework",
+      "generator": "agentloom-hostrules",
+      "sha256": "2d3f2b40287317c2d1bd6d0ce22d4755233dcee020e403a23fc1e617b17d2579",
+      "version": "3.5.0"
+    },
+    ".cursor/rules/agentloom-bootstrap.mdc": {
+      "owner": "framework",
+      "generator": "agentloom-hostrules",
+      "sha256": "b8b43ba33bdef94f68a529aef374e4957e1c4132c385978b2f245253a59a62dd",
+      "version": "3.5.0"
+    }
+  },
+  "packs": [
+    {
+      "id": "general",
+      "source": "co-agenticOS",
+      "version": "v1.2.0"
+    },
+    {
+      "id": "scientific-visualization",
+      "source": "co-agenticOS",
+      "version": "v1.2.0"
+    }
+  ]
+}

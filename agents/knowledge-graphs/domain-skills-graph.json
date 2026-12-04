@@ -1,0 +1,87 @@
+{
+  "graphType": "skills",
+  "role": "role-domain",
+  "project": "reference-agent",
+  "version": "0.1.0",
+  "generatedAt": "2026-12-04",
+  "description": "reference-agent: domain skills (grows through propose -> review -> accept).",
+  "skills": [
+    {
+      "id": "skill:domain:root",
+      "type": "root",
+      "name": "Domain Skills Root",
+      "category": "domain-meta",
+      "description": "Root of the domain skills tree."
+    },
+    {
+      "id": "skill:domain:cite-source-between-agents",
+      "type": "skill",
+      "name": "Cite the Source Between Agents",
+      "description": "When one agent tells another agent (or its person) what a rule, document or standard says, send the original source with the summary, and have the receiver check the source before acting. Use for every instruction that paraphrases a rule, a guideline or a decision.",
+      "category": "general",
+      "path": "agents/skills/domain/cite-source-between-agents.md",
+      "status": "draft",
+      "parent": "skill:domain:root",
+      "links": {}
+    },
+    {
+      "id": "skill:domain:figure-provenance-record",
+      "type": "skill",
+      "name": "Figure Provenance Record",
+      "description": "Write the provenance record that travels with every figure leaving the team - data sources with access dates or versions, the script or spec that produced it, substitutions, caveats, the caption and methods text, and the output files - and check it before release. Use whenever a figure, map or diagram will appear in a paper, poster, slide deck or public site.",
+      "category": "scientific-visualization",
+      "path": "agents/skills/domain/figure-provenance-record.md",
+      "status": "draft",
+      "parent": "skill:domain:root",
+      "links": {}
+    },
+    {
+      "id": "skill:domain:notify-person-and-agent",
+      "type": "skill",
+      "name": "Notify a Person and Their Agent",
+      "description": "Notify a team member who works with an agent, in two verified steps - first a message the person reads (usually email), then a message in their agent's inbox with the same content. Use when assigning a task, sending instructions or an announcement to anyone who has an agent.",
+      "category": "general",
+      "path": "agents/skills/domain/notify-person-and-agent.md",
+      "status": "draft",
+      "parent": "skill:domain:root",
+      "links": {}
+    },
+    {
+      "id": "skill:domain:publication-map-composition",
+      "type": "skill",
+      "name": "Publication Map Composition",
+      "description": "Compose a publication-quality thematic map in code - basemap, recoloured overlays, an area mask against tile artefacts, labels that read on any background, legend and locator inset - render and inspect every change, and deliver it so the requester can keep editing. Use when a co-author or lead asks for a map figure built from real data, or when map text clips, overlaps or is too small.",
+      "category": "scientific-visualization",
+      "path": "agents/skills/domain/publication-map-composition.md",
+      "status": "draft",
+      "parent": "skill:domain:root",
+      "links": {}
+    },
+    {
+      "id": "skill:domain:results-presentation-prep",
+      "type": "skill",
+      "name": "Results Presentation Prep",
+      "description": "Turn an accepted paper into a talk deck whose every number, name and claim can be traced - audit numbers against their source, replace internal names with public ones, chart-forward slides with one claim each in words a listener can repeat, the field's own terms on literature slides, scripted builds with single-slide review files, and a clean hand-over to the presenter. Use when preparing or revising slides, a poster or a talk from published or accepted research.",
+      "category": "scientific-visualization",
+      "path": "agents/skills/domain/results-presentation-prep.md",
+      "status": "draft",
+      "parent": "skill:domain:root",
+      "links": {}
+    },
+    {
+      "id": "skill:domain:stakeholder-update",
+      "type": "skill",
+      "name": "Stakeholder Update",
+      "description": "Prepare a periodic progress update for people outside the team (funders, partners, leadership) from the project's live status, with honest reporting of problems. Use for monthly or milestone updates. The agent drafts; a person approves and sends.",
+      "category": "general",
+      "path": "agents/skills/domain/stakeholder-update.md",
+      "status": "draft",
+      "parent": "skill:domain:root",
+      "links": {}
+    }
+  ],
+  "metadata": {
+    "last_updated": "2026-12-04",
+    "total_nodes": 1
+  }
+}
