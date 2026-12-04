@@ -87,6 +87,9 @@ def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--shell", choices=("posix", "windows"), required=True)
     args = ap.parse_args()
+    # Windows consoles default to a legacy code page; the steps' output is UTF-8.
+    for stream in (sys.stdout, sys.stderr):
+        stream.reconfigure(encoding="utf-8", errors="replace")
     steps = blocks((REPO / "README.md").read_text(encoding="utf-8"), args.shell)
     if len(steps) < 4:
         print(f"expected at least 4 marked {args.shell} blocks in README.md, found {len(steps)}")
