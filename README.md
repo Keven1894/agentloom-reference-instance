@@ -10,7 +10,7 @@ It is built from the three current releases:
 | Release | What it gives this instance |
 |---|---|
 | [co-agenticOS 1.2.0](https://github.com/Keven1894/co-agenticOS/releases/tag/v1.2.0) ([DOI](https://doi.org/10.5281/zenodo.24815414)) | The governance: two domain packs, `general` and `scientific-visualization`, with their rules and skills |
-| [AgentLoom 3.6.0](https://github.com/Keven1894/AgentLoom/releases/tag/v3.6.0) ([DOI](https://doi.org/10.5281/zenodo.24848494)) | The framework: knowledge graphs, validators, the skill contract, editor rule files, the workbench (`agentloom ui`), skill sharing |
+| [AgentLoom 3.7.0](https://github.com/Keven1894/AgentLoom/releases/tag/v3.7.0) ([DOI](https://doi.org/10.5281/zenodo.24853417)) | The framework: knowledge graphs, validators, the skill contract, editor rule files, the workbench (`agentloom ui`), skill sharing |
 | [agentloom-runtime 0.7.1](https://github.com/Keven1894/agentloom-runtime/releases/tag/v0.7.1) ([DOI](https://doi.org/10.5281/zenodo.24846592)) | The runtime: working-session memory in a local SQLite file, no server needed |
 
 **You need** Python 3.11 or newer and git. Nothing else: no database, no account, no API key.
@@ -190,6 +190,8 @@ How sharing works, from both sides: the [skill-sharing guide](https://github.com
   ([start here](https://github.com/Keven1894/AgentLoom/blob/main/docs/guides/START_HERE.md)).
 - **Work across machines**: move session memory to MySQL or a team session service
   (`agentloom-session migrate-store`; see the [runtime README](https://github.com/Keven1894/agentloom-runtime)).
+- **Cite what you used** in a paper: `agentloom cite` prints BibTeX (or `--format apa`, or `--format methods` for one
+  sentence) for the framework, the runtime and the packs, at the versions installed here, each with its own DOI.
 
 ## How this repository is kept honest
 

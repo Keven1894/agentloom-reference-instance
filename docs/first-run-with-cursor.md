@@ -110,7 +110,7 @@ PART A (clock starts at git clone)
   step 1 clone        done at:      notes:
   step 2 install      done at:      notes:
   step 3 memory store done at:      notes:
-  step 4 doctor       done at:      notes:  (any line that is not [ok  ] or the packs warning?)
+  step 4 doctor       done at:      notes:  (any line that is not [ok  ]? the packs line should say "checked against co-agenticOS"; it warns only with no internet)
   step 5 checkpoint   done at:      notes:
   TOTAL minutes (clone -> NEXT ACTION):
   step 6 workbench showed the session? yes / no
